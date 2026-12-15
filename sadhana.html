@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily Sadhana | Anand Mayo • Dhyan Dhara</title>
-  <meta name="description" content="Daily 5-minute Dhyan Sadhana guide and silent stillness meditation timer." />
+  <meta name="description" content="Daily Sadhana guide (Vachik & Mansik Jaap, Journaling, Visualization) and built-in stillness timer." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,9 +20,9 @@
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
-        <a href="reels.html">Sacred Reels</a>
-        <a href="philosophy.html">Philosophy</a>
-        <a href="mantras.html">Mantra Explorer</a>
+        <a href="about.html">About & Philosophy</a>
+        <a href="mantras.html">Anand Mayo Mantras</a>
+        <a href="jaap.html">Jaap Sanctuary</a>
         <a href="sadhana.html" class="active">Daily Sadhana</a>
       </nav>
 
@@ -35,9 +35,9 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="index.html">Home</a>
-      <a href="reels.html">Sacred Reels</a>
-      <a href="philosophy.html">Philosophy</a>
-      <a href="mantras.html">Mantra Explorer</a>
+      <a href="about.html">About & Philosophy</a>
+      <a href="mantras.html">Anand Mayo Mantras</a>
+      <a href="jaap.html">Jaap Sanctuary</a>
       <a href="sadhana.html" class="active">Daily Sadhana</a>
       <a href="https://www.youtube.com/@dhyandhara369" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
         Subscribe on YouTube
@@ -48,9 +48,9 @@
   <main>
     <div class="page-banner">
       <div class="hero-inner">
-        <div class="pill-badge devanagari">साधना • Daily Practice</div>
-        <h1>Daily 5-Minute <span class="devanagari">ध्यान साधना</span></h1>
-        <p>Pair either reel with a simple three-step practice and sit in quiet stillness afterwards.</p>
+        <div class="pill-badge devanagari">दैनिक साधना • Daily Practice</div>
+        <h1>Daily <span class="devanagari">ध्यान साधना</span> &amp; Stillness Timer</h1>
+        <p>Follow the three-step Anand Mayo method and sit in silent awareness with the built-in 528 Hz chime timer.</p>
       </div>
     </div>
 
@@ -61,40 +61,45 @@
             <div class="step-item">
               <div class="step-num">1</div>
               <div>
-                <h3>Settle &amp; Soften the Breath</h3>
-                <p>Sit comfortably with an upright spine. Take three slow, unhurried breaths and let your shoulders drop.</p>
+                <h3 class="devanagari">मानसिक एवं वाचिक जप (Vachik &amp; Mansik Jaap)</h3>
+                <p class="devanagari">प्रतिदिन 10 से 30 मिनट तक अपने चुने हुए शब्दों या मंत्रों का शांत मन से वाचिक (बोलकर) और मानसिक (मन ही मन) जप करें।</p>
+                <p style="font-size: 0.88rem; margin-top: 0.35rem;">Chant your chosen mantra or positive words for 10–30 minutes daily—both aloud and silently within.</p>
               </div>
             </div>
 
             <div class="step-item">
               <div class="step-num">2</div>
               <div>
-                <h3>Listen &amp; Absorb the Chant</h3>
-                <p>Play <a href="reels.html#veer-mayo">Veer Mayo</a> for grounded strength or <a href="reels.html#purna-mayo">Purna Mayo</a> for peaceful wholeness, letting the rhythm guide your focus.</p>
+                <h3 class="devanagari">संकल्प लेखन (Sankalpa Journaling)</h3>
+                <p class="devanagari">अपनी आवश्यकताओं और जीवन के सकारात्मक लक्ष्यों को एक डायरी में स्पष्ट रूप से लिखें।</p>
+                <p style="font-size: 0.88rem; margin-top: 0.35rem;">Write down your positive aspirations and life intentions clearly in a dedicated journal.</p>
               </div>
             </div>
 
             <div class="step-item">
               <div class="step-num">3</div>
               <div>
-                <h3>Sit in Silent Stillness</h3>
-                <p>When the chant ends, keep your eyes closed for 3 to 5 minutes using the stillness timer beside this guide.</p>
+                <h3 class="devanagari">पूर्णता की कल्पना (Visualization)</h3>
+                <p class="devanagari">ध्यान के समय यह दृढ़ विश्वास और कल्पना करें कि वे सभी सकारात्मक भाव और आवश्यकताएँ आपके जीवन में पहले ही पूर्ण हो चुकी हैं।</p>
+                <p style="font-size: 0.88rem; margin-top: 0.35rem;">Rest in quiet stillness and visualize with deep gratitude that those positive states are already fulfilled.</p>
               </div>
             </div>
           </div>
 
           <div class="timer-box" id="timer">
             <h3>Silent Stillness Timer</h3>
-            <div class="timer-display" id="timerDisplay">03:00</div>
+            <div class="timer-display" id="timerDisplay">10:00</div>
             <div class="timer-presets">
-              <button class="filter-btn active" data-seconds="180">3 Min</button>
               <button class="filter-btn" data-seconds="300">5 Min</button>
+              <button class="filter-btn active" data-seconds="600">10 Min</button>
+              <button class="filter-btn" data-seconds="1200">20 Min</button>
+              <button class="filter-btn" data-seconds="1800">30 Min</button>
             </div>
             <div class="timer-controls">
               <button class="btn btn-primary" id="startTimerBtn">Start Stillness</button>
               <button class="btn btn-outline" id="resetTimerBtn">Reset</button>
             </div>
-            <div class="timer-status" id="timerStatus">Select a duration and begin when ready.</div>
+            <div class="timer-status" id="timerStatus">Select 10–30 minutes for daily Jaap &amp; stillness.</div>
           </div>
         </div>
       </div>
@@ -104,19 +109,19 @@
   <footer>
     <div class="container">
       <h2>Continue Your Journey with Dhyan Dhara</h2>
-      <p>Sacred mantra chants, guided meditations, and spiritual reflections shared on YouTube.</p>
+      <p>Sacred mantra chants, guided Jaap practices, and spiritual reflections shared on YouTube.</p>
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="reels.html">Sacred Reels</a>
-        <a href="philosophy.html">Philosophy</a>
-        <a href="mantras.html">Mantra Explorer</a>
+        <a href="about.html">About &amp; Philosophy</a>
+        <a href="mantras.html">Anand Mayo Mantras</a>
+        <a href="jaap.html">Jaap Sanctuary</a>
         <a href="sadhana.html">Daily Sadhana</a>
       </div>
       <a href="https://www.youtube.com/@dhyandhara369" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
         Visit @dhyandhara369 on YouTube
       </a>
       <div class="footer-blessing devanagari">
-        ॐ शांतिः शांतिः शांतिः • Anand Mayo (आनंदमयो)
+        ॐ शांतिः शांतिः शांतिः • Anand Mayo (आनंदमयो) • Dhyan Dhara
       </div>
     </div>
   </footer>
@@ -130,10 +135,24 @@
         menuToggle.setAttribute('aria-expanded', String(isOpen));
       });
     }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => { btn.textContent = original; }, 1800);
+        } catch {
+          btn.textContent = 'Select & Copy';
+        }
+      });
+    });
   </script>
   <script>
-    let selectedSeconds = 180;
-    let remainingSeconds = 180;
+    let selectedSeconds = 600;
+    let remainingSeconds = 600;
     let timerInterval = null;
 
     const timerDisplay = document.getElementById('timerDisplay');
@@ -216,7 +235,7 @@
       remainingSeconds = selectedSeconds;
       timerDisplay.textContent = formatTime(remainingSeconds);
       startTimerBtn.textContent = 'Start Stillness';
-      timerStatus.textContent = 'Select a duration and begin when ready.';
+      timerStatus.textContent = 'Select 10–30 minutes for daily Jaap & stillness.';
     });
   </script>
 </body>
