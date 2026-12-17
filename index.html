@@ -72,58 +72,27 @@
       </div>
     </section>
 
-    <!-- Top Content Section: Latest Anand Mayo Mantra -->
-    <section id="latest-mantra">
+    <!-- Top Content Section: Latest Anand Mayo Mantra (loaded dynamically from its HTML file) -->
+    <section id="latest-mantra" data-latest-mantra="/anand-mayo-mantra/ram-mayo.html">
       <div class="container">
         <div class="section-header">
           <div class="pill-badge devanagari">नवीनतम मंत्र • Latest Release</div>
-          <h2>Latest Anand Mayo Mantra: <span class="devanagari">राम मयो</span></h2>
-          <p>Meditative affirmation invoking divine serenity, inner stillness, and radiant joy.</p>
+          <h2 id="latestMantraHeading">Latest Anand Mayo Mantra</h2>
         </div>
 
-        <article class="jaap-card">
+        <article class="jaap-card" id="latestMantraCard">
           <div class="jaap-header">
-            <h3 class="devanagari" style="font-size: 1.35rem; color: var(--ink-primary);">राम मयो | आनंद मयो</h3>
-            <span class="tag">Mantra 03 • Serenity &amp; Joy</span>
+            <h3 class="devanagari" id="latestMantraTitle" style="font-size: 1.35rem; color: var(--ink-primary);">Loading...</h3>
+            <span class="tag" id="latestMantraTag">Mantra</span>
           </div>
           <div class="jaap-body">
-            <div class="mantra-detail-video">
-              <div class="video-frame">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/4qqPojZq4C0?rel=0"
-                  title="ANAND MAYO, RAM MAYO, आनंद मयो"
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen>
-                </iframe>
-              </div>
-            </div>
-
+            <div class="mantra-detail-video" id="latestMantraVideo"></div>
             <div class="jaap-details">
-              <div class="mantra-box">
-                <div class="mantra-verse devanagari">
-                  आनंद मयो आनंद मयो ।<br />
-                  राम मयो विराम मयो अबीराम मयो आनंद मयो ।।
-                </div>
-                <div class="mantra-translit">
-                  Anand Mayo Anand Mayo | Ram Mayo Viram Mayo Abiram Mayo Anand Mayo ||
-                </div>
-                <button class="copy-btn" data-copy="आनंद मयो आनंद मयो । राम मयो विराम मयो अबीराम मयो आनंद मयो ।।">Copy Mantra Verse</button>
-              </div>
-
-              <div class="meaning-block">
-                <p class="devanagari">
-                  <strong>भावार्थ (हिंदी):</strong> मैं शुद्ध आनंद से परिपूर्ण हूँ। मेरा मन शांत और स्थिर (राममयो), समस्त व्याकुलता व अशांति से मुक्त (विराममयो), तथा असीम सौंदर्य, सहजता व निरंतर प्रसन्नता (अबीराममयो) से ओत-प्रोत है।
-                </p>
-                <p>
-                  <strong>Meaning (English):</strong> "I am filled with pure bliss; steeped in divine serenity (<em>Ram Mayo</em>), deep inner rest and stillness (<em>Viram Mayo</em>), and boundless grace and joy (<em>Abiram Mayo</em>)."
-                </p>
-              </div>
-
+              <div class="mantra-box" id="latestMantraBox"></div>
+              <div class="meaning-block" id="latestMantraMeaning"></div>
               <div class="card-action">
                 <a href="/anand-mayo-mantra/" class="btn btn-primary">Explore All Mantras →</a>
-                <a href="/anand-mayo-mantra/ram-mayo" class="btn btn-outline">Open Mantra Page</a>
+                <a href="/anand-mayo-mantra/ram-mayo" id="latestMantraLink" class="btn btn-outline">Open Mantra Page</a>
               </div>
             </div>
           </div>
@@ -365,6 +334,42 @@
         });
       });
     });
+
+    (async function loadLatestMantra() {
+      const section = document.getElementById('latest-mantra');
+      const src = section && section.dataset.latestMantra;
+      if (!src) return;
+      try {
+        const res = await fetch(src);
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const title = doc.querySelector('.page-banner h1')?.textContent?.trim();
+        const tag = doc.querySelector('.page-banner .pill-badge')?.textContent?.trim();
+        const video = doc.querySelector('.mantra-detail-video')?.innerHTML;
+        const box = doc.querySelector('.mantra-box')?.innerHTML;
+        const meaning = doc.querySelector('.meaning-block')?.innerHTML;
+        if (title) document.getElementById('latestMantraTitle').textContent = title;
+        if (tag) document.getElementById('latestMantraTag').textContent = tag;
+        if (video) document.getElementById('latestMantraVideo').innerHTML = video;
+        if (box) {
+          const boxEl = document.getElementById('latestMantraBox');
+          boxEl.innerHTML = box;
+          boxEl.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              try {
+                await navigator.clipboard.writeText(btn.dataset.copy);
+                const orig = btn.textContent;
+                btn.textContent = 'Copied ✓';
+                setTimeout(() => { btn.textContent = orig; }, 1800);
+              } catch { btn.textContent = 'Select & Copy'; }
+            });
+          });
+        }
+        if (meaning) document.getElementById('latestMantraMeaning').innerHTML = meaning;
+        document.getElementById('latestMantraLink').href = src.replace(/\.html$/, '');
+      } catch {}
+    })();
   </script>
 </body>
 </html>
